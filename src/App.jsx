@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import zxcvbn from 'zxcvbn'
-import { analyzeWithAI } from './ai/passwordAiEngine'
+import { analyzeWithAI, secureRandom } from './ai/passwordAiEngine'
 import AiAdvisorCard from './AiAdvisorCard'
 import {
   ShieldCheck,
@@ -365,8 +365,8 @@ function formatDuration(seconds, t) {
 }
 
 function genOne(length, seed) {
-  const u = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
-  const l = 'abcdefghijkmnopqrstuvwxyz'
+  const u = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  const l = 'abcdefghijklmnopqrstuvwxyz'
   const d = '23456789'
   const sym = '!@#$%&*?'
   const pool = u + l + d + sym
@@ -377,22 +377,22 @@ function genOne(length, seed) {
     : ''
 
   const must = [
-    u[Math.floor(Math.random() * u.length)],
-    l[Math.floor(Math.random() * l.length)],
-    d[Math.floor(Math.random() * d.length)],
-    sym[Math.floor(Math.random() * sym.length)],
+    u[Math.floor(secureRandom() * u.length)],
+    l[Math.floor(secureRandom() * l.length)],
+    d[Math.floor(secureRandom() * d.length)],
+    sym[Math.floor(secureRandom() * sym.length)],
   ]
 
   const target = Math.max(12, length)
   const extraCount = Math.max(0, target - prefix.length - must.length)
   const extra = Array.from(
     { length: extraCount },
-    () => pool[Math.floor(Math.random() * pool.length)]
+    () => pool[Math.floor(secureRandom() * pool.length)]
   )
   return (
     prefix +
     [...must, ...extra]
-      .sort(() => Math.random() - 0.5)
+      .sort(() => secureRandom() - 0.5)
       .join('')
   ).slice(0, target)
 }
@@ -1373,7 +1373,7 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       const pick =
-                        t.passphrases[Math.floor(Math.random() * t.passphrases.length)]
+                        t.passphrases[Math.floor(SecureRandom() * t.passphrases.length)]
                       setPassword(pick)
                       setShowPassword(true)
                     }}

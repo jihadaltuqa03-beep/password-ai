@@ -1,3 +1,8 @@
+ export function secureRandom() {
+  const buffer = new Uint32Array(1);
+  crypto.getRandomValues(buffer);
+  return buffer[0] / 0x100000000;
+}
 const COMMON_PATTERNS = [
   'password',
   'passwort',
