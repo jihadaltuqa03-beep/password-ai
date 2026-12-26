@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+@media print {
+  #pwd-input, textarea, button, nav, header { display: none !important; }
+}
+
+@page { size: A4; margin: 13mm; }
+@media print {
+  body, #root, #root * {
+    color: #172132 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #cbd5e1 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  #root main { padding: 6pt 0; }
+  #root .print\:hidden, #root [hidden], #root footer, #root details,
+  #root code, #root select, #root input, #root .fixed, #root svg { display:none !important; }
+  #root .print\:block { display:block !important; }
+  #root h2, #root h3, #root strong { color:#104558 !important; }
+  #root p, #root li, #root span { font-size:9pt; line-height:1.35; }
+  #root .border, #root article, #root .print-advice { break-inside:avoid; }
+  #root .print-alternatives { break-inside:auto; }
+  #root .print-alternatives:has(> .print\:hidden):not(:has(article,.print-advice)) {display:none}
+  #root .truncate { white-space:normal; overflow:visible; }
+  #root .h-2.rounded-full > div { background:#0d786e !important; print-color-adjust:exact; }
+  #root .rounded-2xl { padding:8pt; }
+  #root .min-h-screen {min-height:0}
+}
+
+@media print {
+  #root .print-alternatives { break-inside: avoid; }
+  #root .print-alternatives > h2 { break-after:avoid; }
+  #root .print-alternatives > .grid { break-inside:avoid; }
+  #root .print-alternatives > .print-advice { margin-top:6pt; }
+  #root .absolute { position:static; }
+  #root .grid:has(> .rounded-2xl #pwd-input) {grid-template-columns:1fr 1fr}
+}

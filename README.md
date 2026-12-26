@@ -1,16 +1,30 @@
-# React + Vite
+# CipherPulse
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**[İndirme, kurulum ve API anahtarı ayarları](docs/KURULUM.md)**
 
-Currently, two official plugins are available:
+Parola analizi ve üretimi tarayıcıda çalışır. Node.js 24 ve npm ile proje kökünden çalıştırın.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Komut | İşlev |
+| --- | --- |
+| npm ci | Kilit dosyasından iki çalışma alanını kurar |
+| npm run dev | Vite ve Express API'yi tek adreste başlatır |
+| npm test | Ön yüz ve sunucu testlerini çalıştırır |
+| npm run lint | Kaynak kodunu denetler |
+| npm run build | frontend/dist klasörünü üretir |
+| npm start | Derlenmiş uygulamayı http://127.0.0.1:3001 üzerinde sunar |
+| npm run preview | Derlemeyi Vite ile önizler |
 
-## React Compiler
+[Proje yapısı](docs/architecture.md) · [Sunucu](backend/README.md) · [Veri kümesi](datasets/README.md)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Kullanım
 
-## Expanding the Oxlint configuration
+Bireysel Analiz ekranında güç, öneriler, alternatif üretimi ve metodoloji aynı sayfadadır. İsteğe bağlı kontrol için Pwned Passwords hizmetine yalnızca SHA-1 özetinin ilk beş karakteri gönderilir. Hizmet IP adresini görebilir. [Servis belgesi](https://haveibeenpwned.com/API/v3#PwnedPasswords)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Toplu Analiz ekranında örnekleri yükleyin veya UTF-8 CSV dosyası seçin. Virgül, noktalı virgül ve sekme desteklenir. Sütunlar 1'den başlar. Başlık seçimini denetleyin. Ham değerler rapora yazılmaz. Boşluklar korunur ve geçersiz olarak işaretlenir. En fazla 5.000 satır, 2 MB, 100 sütun ve örnek başına 128 karakter desteklenir. Yerel toplu analiz dışarıya sorgu göndermez.
+
+[Doğrulama sonuçları](docs/pre-ai-tests.md) · [Planlanan model bağlantısı](backend/src/services/ai/README.md)
+
+## Gemini
+
+[Gemini ayarları ve veri sınırları](backend/src/services/ai/README.md). Yerel puanlama ve parola üretimi çevrimdışı çalışabilir. İsteğe bağlı model değerlendirmesi internet ve API anahtarı gerektirir.
+
