@@ -7,7 +7,7 @@ CipherPulse parolaları tarayıcıda değerlendirir. İsteğe bağlı yapay zek�
 Özel depoya erişimi olan GitHub hesabınızla oturum açın. Node.js 24 ve Git kuruluysa PowerShell'de çalıştırın.
 
 ```powershell
-git clone https://github.com/saraa5/CipherPulse.git CipherPulse
+git clone https://github.com/jihadaltuqa03-beep/password-ai.git CipherPulse
 cd CipherPulse
 npm.cmd ci
 ```

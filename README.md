@@ -22,9 +22,10 @@ Bireysel Analiz ekranında güç, öneriler, alternatif üretimi ve metodoloji a
 
 Toplu Analiz ekranında örnekleri yükleyin veya UTF-8 CSV dosyası seçin. Virgül, noktalı virgül ve sekme desteklenir. Sütunlar 1'den başlar. Başlık seçimini denetleyin. Ham değerler rapora yazılmaz. Boşluklar korunur ve geçersiz olarak işaretlenir. En fazla 5.000 satır, 2 MB, 100 sütun ve örnek başına 128 karakter desteklenir. Yerel toplu analiz dışarıya sorgu göndermez.
 
-[Doğrulama sonuçları](docs/pre-ai-tests.md) · [Planlanan model bağlantısı](backend/src/services/ai/README.md)
+[Doğrulama sonuçları](docs/pre-ai-tests.md) · [Yapay zekâ entegrasyonu](backend/src/services/ai/README.md)
 
 ## Gemini
 
 [Gemini ayarları ve veri sınırları](backend/src/services/ai/README.md). Yerel puanlama ve parola üretimi çevrimdışı çalışabilir. İsteğe bağlı model değerlendirmesi internet ve API anahtarı gerektirir.
 
+Hazırlayan: github.com/jihadaltuqa03-beep
